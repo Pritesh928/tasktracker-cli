@@ -38,7 +38,7 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task [desc=" + desc + ", id=" + id + ", completed=" + completed + "]";
+        return ">Task [desc=" + desc + ", id=" + id + ", completed=" + completed + "]";
     }
 
     

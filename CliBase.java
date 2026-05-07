@@ -1,16 +1,14 @@
-import java.util.List;
-import java.util.Map;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Scanner;
 
-//Basic Input taking program.
 public class CliBase{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        HashMap <Integer , String > tasks = new HashMap<>();
+        List<Task> t = new ArrayList<>();
         System.out.println("What you will perform?(Enter 'exit' to quit)");
-        //loop runs continously until the statement not becomes true
+        int nextId = 1;
+        //loop runs continously so to stop it we should write a break statement;
         while(true){
             System.out.print(">");
             String s = sc.next();
@@ -21,16 +19,13 @@ public class CliBase{
             }else{
                 switch (s) {
             case "add-task":
-                System.out.print(">Enter the number of task : ");
-                int id = sc.nextInt();
-                String skip = sc.nextLine();
                 System.out.print(">Enter the task : ");
-                String task = sc.nextLine();
-                tasks.put(id, task);
-                System.out.println(">Task added successfully...");
-                for(Map.Entry<Integer , String> entry : tasks.entrySet()){
-                    System.out.println(entry.getKey() + "." + entry.getValue());
-                }
+                String skip = sc.nextLine(); //as nextLine skips statement we are writing this skip scanner to deal with it
+                String addTask = sc.nextLine();
+                Task taskObject = new Task(addTask, nextId, false);
+                t.add(taskObject);
+                nextId++;
+                System.out.println(">Task added Successfully");
                 break;
             // case "update-task":
             //     System.out.print(">Enter task number you want to update : ");
@@ -47,10 +42,10 @@ public class CliBase{
             //     break;
             case "list-task":
                 System.out.println(">List of all the task : ");
-                  // Iterating through the Hashmap
-                  for(Map.Entry<Integer , String> entry : tasks.entrySet()){
-                    System.out.println(entry.getKey() + "." + entry.getValue());
-                }
+                  // Iterating through the List
+                  for (Task newTask : t){
+                    System.out.println(newTask.toString());
+                  }
                 break;
             default:
                 break;
