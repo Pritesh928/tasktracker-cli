@@ -32,13 +32,13 @@ public class Task {
 
     public Task(String desc, int id, boolean completed) {
         this.desc = desc;
-        this.id = id;
+	this.id = id;
         this.completed = completed;
     }
 
     @Override
     public String toString() {
-        return ">Task [desc=" + desc + ", id=" + id + ", completed=" + completed + "]";
+        return "$ Task [desc = " + desc + ", id = " + id + ", completed = " + completed + "]";
     }
 
     
