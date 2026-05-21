@@ -27,14 +27,24 @@ public class CliBase{
                 nextId++;
                 System.out.println("$ Task added Successfully");
                 break;
-            // case "update-task":
-            //     System.out.print(">Enter task number you want to update : ");
-            //     int upnum = sc.nextInt();
-            //     System.out.print(">Enter the updated task : ");
-            //     String skip1 = sc.nextLine();
-            //     String update = sc.nextLine();
-            //     System.out.println(">Task updated successfully...");
-            //     break;
+            case "update-task":
+                System.out.print("$ Enter task number you want to mark as done : ");
+                int updateId = sc.nextInt();
+                boolean done = false;
+                int j = 0;
+                while(j < t.size()){
+                    if(updateId == t.get(j).getId()){
+                        t.get(j).setCompleted(true);
+                        System.out.println("$ Marked as Done Successfully");
+                        done = true;
+                        break;
+                    }
+                    j++;
+                }
+                if(done == false){
+                    System.out.println("$ Invalid Task!!");
+                }
+                break;
             case "delete-task":
                 System.out.print("$ Enter task number you want to delete : ");
                 boolean found = false;
