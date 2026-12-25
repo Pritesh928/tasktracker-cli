@@ -2,7 +2,7 @@
 
 # Project URL 
 
-https://github.com/Pritesh928/tasktracker-cli
+https://roadmap.sh/projects/task-tracker
 
 # CRUD API - for task management
 
