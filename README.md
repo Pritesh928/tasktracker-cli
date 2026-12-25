@@ -1,6 +1,8 @@
 # Task Tracker - CLI
 
-Project URL: https://github.com/Pritesh928/tasktracker-cli
+# Project URL 
+
+https://github.com/Pritesh928/tasktracker-cli
 
 # CRUD API - for task management
 
